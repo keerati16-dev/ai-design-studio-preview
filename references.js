@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const search=document.getElementById('refSearch'),category=document.getElementById('refCategory'),cards=document.getElementById('refCards'),message=document.getElementById('refMessage');
+const categories=['All Categories','Interior','Background','Lighting & Color','POSM & Display','Key Visual','Graphic Design','Materials','Photography'];
+for(const name of categories){const o=document.createElement('option');o.value=name;o.textContent=name;category.append(o)}
+let refs=[];
+function element(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function render(){cards.replaceChildren();const q=search.value.trim().toLowerCase();const matches=refs.filter(r=>(category.value===categories[0]||r.category===category.value)&&[r.id,r.name,r.category,r.lighting,r.mood].join(' ').toLowerCase().includes(q));for(const r of matches){const box=element('article','',cards,'panel');box.style.marginTop='16px';element('h2',r.id+' — '+r.name,box);element('p',r.category+' · '+r.status,box,'muted');for(const [label,key] of [['Lighting','lighting'],['Color / Mood','mood'],['Materials','materials'],['Depth of Field','dof'],['Reference Protection','protection']]){element('h3',label,box);element('p',r[key],box)}element('pre',r.command,box);const actions=element('div','',box,'actions');const copyButton=element('button','Copy Command',actions,'primary');copyButton.onclick=()=>copy(r.command,'refMessage');const chat=element('button','Open ChatGPT Project',actions);chat.onclick=()=>window.open(projectLink()||'https://chatgpt.com/','_blank','noopener');}if(!matches.length)element('p','ไม่พบ Reference ในหมวดหมู่นี้',cards,'muted')}
+search.addEventListener('input',render);category.addEventListener('change',render);
+fetch('./references.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Invalid data');refs=data;render()}).catch(()=>{message.textContent='โหลด Reference ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วเปิดใหม่'});
+})();

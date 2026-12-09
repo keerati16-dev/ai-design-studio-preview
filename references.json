@@ -1,0 +1,14 @@
+[
+  {
+    "id": "INT01",
+    "name": "Soft Natural Interior",
+    "category": "Interior",
+    "status": "Approved",
+    "lighting": "Soft diffused natural daylight; soft natural shadows",
+    "mood": "Warm neutral; muted saturation; avoid excessive yellow or orange",
+    "materials": "Realistic textures",
+    "dof": "Subtle",
+    "protection": "Lighting and color reference only. Preserve original geometry, architecture, furniture, materials and camera.",
+    "command": "/interior --ref INT01 --dof subtle --no additional text, people"
+  }
+]

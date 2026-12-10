@@ -1,7 +1,7 @@
-# AI DESIGN STUDIO V1.4 RC1 — Preview
+# AI DESIGN STUDIO V1.4 — Release Candidate Notes
 
 Date: 2026-12-10
-Status: Release candidate; final security QC pending. Not production.
+Status: RC2 device testing complete; conditional release readiness. Not production.
 
 ## Version history
 - V1.3: stable online/mobile command builder and existing libraries.
@@ -29,5 +29,13 @@ Status: Release candidate; final security QC pending. Not production.
 - RC1 backup branch: backup/v1.4-rc1-before-hardening.
 - Session expiry checks on interval, focus, pageshow and visibility return; abortable requests with 30-second timeout; stale-response guards; revocation feedback; public fallback label.
 - Existing app script extracted unchanged into app.js; meta CSP restricts scripts, connections and frames; inline styles remain allowed for existing UI. Offline cache updated.
-- RC2 browser regression and OAuth/CSP compatibility testing pending on desktop and mobile. Tablet skipped.
+- RC2 user-reported browser regression and OAuth/CSP compatibility testing: desktop 30/30, mobile 35/35. Tablet skipped.
 - Shared origin and broad read-only OAuth scopes remain residual risks. No production merge or sharing changes.
+
+## V1.4 planned production release
+- Cumulative user-reported checks: 144/144 across versions; RC2 desktop/mobile: 65/65. Not an independent penetration test.
+- Features: Smart Reference Library, read-only Sheets sync, private Drive image preview, five-minute foreground sync, dashboard, session expiry/resume checks, request cancellation, CSP and offline public fallback.
+- Preserve production keys AI_DESIGN_STUDIO_V12 and ADS_PROJECT_URL. Use a separate production database URL preference. Do not auto-merge preview data.
+- Export user library JSON on each device and record project URL before deployment. Import appends entries; avoid duplicate imports.
+- Production preparation, deployment and production regression testing remain pending. Explicit deployment approval required.
+- Residual risks: broad OAuth read-only scopes, shared origin, browser lifecycle/timer limitations; no full penetration test. No sharing changes or production merge.

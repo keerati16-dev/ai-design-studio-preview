@@ -23,3 +23,11 @@ Status: Release candidate; final security QC pending. Not production.
 - Preview and production share a web origin; separate keys and cache names are not a security boundary.
 - Background timers may be throttled. Reauthorization is required after token expiry.
 - Final security review and explicit deployment approval are required before production release.
+
+## V1.4 RC2 — Security Hardened Edition
+- RC1 user-reported regression verification: 11/11; cumulative reported checks: 79/79.
+- RC1 backup branch: backup/v1.4-rc1-before-hardening.
+- Session expiry checks on interval, focus, pageshow and visibility return; abortable requests with 30-second timeout; stale-response guards; revocation feedback; public fallback label.
+- Existing app script extracted unchanged into app.js; meta CSP restricts scripts, connections and frames; inline styles remain allowed for existing UI. Offline cache updated.
+- RC2 browser regression and OAuth/CSP compatibility testing pending on desktop and mobile. Tablet skipped.
+- Shared origin and broad read-only OAuth scopes remain residual risks. No production merge or sharing changes.
